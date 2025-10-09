@@ -1,7 +1,5 @@
-from django import forms
-
 # forms.py creates user input forms based on your models and handles validation automatically.
-
+from django import forms
 class LoginForm(forms.Form):
     # label='Username' and label='Password' - is the label that will be displayed with the form field
     username = forms.CharField(label='Username', max_length=20)

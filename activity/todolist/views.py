@@ -9,7 +9,7 @@ from django.contrib.auth import authenticate, login, logout
 
 # s04
 from django.contrib.auth.hashers import make_password
-from . forms import LoginForm, AddTaskForm, UpdateTaskForm, RegisterForm, AddEventForm # <<
+from . forms import LoginForm, AddTaskForm, UpdateTaskForm, RegisterForm, AddEventForm
 from django.utils import timezone
 from django.contrib.auth.decorators import login_required
 
@@ -21,7 +21,7 @@ def index(request):
     # A context dictionary contains data that you want to pass to the template for rendering.
 	context = {
 		'todoitem_list': todoitem_list,
-        'user' : request.user
+        'user': request.user  # include user for templates
 	}
 
     # render() - function provided by Django to render a template

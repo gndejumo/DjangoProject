@@ -1,7 +1,7 @@
 from django.urls import path
 from . import views # . means same folder (current folder)
 
-app_name = 'todolist' # << s04
+app_name = 'todolist'
 
 urlpatterns = [
 # /todolist/login
@@ -16,6 +16,7 @@ urlpatterns = [
     path('change_password', views.change_password, name="change_password"),
     path('login', views.login_view, name="login"),
     path('logout', views.logout_view, name="logout"),
+    
 
     #s04 CRUD TODOLIST
     path('add_task', views.add_task, name="add_task"),

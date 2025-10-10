@@ -23,6 +23,5 @@ urlpatterns = [
     path('add_event', views.add_event, name="add_event"),
     path('<int:todoitem_id>/edit', views.update_task, name='update_task'),
     path('<int:todoitem_id>/delete', views.delete_task, name='delete_task'),
-    path("todolist/event/<int:event_id>/", views.view_event, name="view_event"),
     path("event/<int:event_id>/", views.view_event, name="view_event"),
 ]

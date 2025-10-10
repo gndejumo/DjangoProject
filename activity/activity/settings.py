@@ -12,7 +12,6 @@ https://docs.djangoproject.com/en/4.2/ref/settings/
 
 from pathlib import Path
 import dj_database_url
-import os
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -29,14 +28,18 @@ DEBUG = False
 
 ALLOWED_HOSTS = ['djangoproject-6-w1y6.onrender.com', 'localhost', '127.0.0.1']
 
+# CSRF settings for production
+CSRF_TRUSTED_ORIGINS = [
+    'https://djangoproject-6-w1y6.onrender.com',
+]
 
+CSRF_COOKIE_SECURE = True  # CSRF cookies should only be sent over HTTPS
+SESSION_COOKIE_SECURE = True  # Session cookies should only be sent over HTTPS
+CSRF_COOKIE_DOMAIN = '.onrender.com'  # Set the domain for CSRF cookie to work across subdomains
 
 # Application definition
-
 INSTALLED_APPS = [
-    # Include the "todolist" app with the Django project
-    # This allows Django to recognize the app's model, view, templates, and static files
-    'todolist.apps.TodolistConfig', # <<
+    'todolist.apps.TodolistConfig',
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
@@ -79,14 +82,12 @@ WSGI_APPLICATION = 'activity.wsgi.application'
 
 # Database
 # https://docs.djangoproject.com/en/4.2/ref/settings/#databases
-
 DATABASES = {
     'default': dj_database_url.config(conn_max_age=600)
 }
 
 # Password validation
 # https://docs.djangoproject.com/en/4.2/ref/settings/#auth-password-validators
-
 AUTH_PASSWORD_VALIDATORS = [
     {
         'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator',
@@ -117,12 +118,14 @@ USE_TZ = True
 
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/4.2/howto/static-files/
-
-STATIC_URL = '/static/'
-STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
+STATIC_URL = 'static/'
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/4.2/ref/settings/#default-auto-field
-
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
+# Security settings for production
+SECURE_HSTS_SECONDS = 31536000  # Enable HTTP Strict Transport Security
+SECURE_HSTS_INCLUDE_SUBDOMAINS = True
+SECURE_HSTS_PRELOAD = True
+SECURE_SSL_REDIRECT = True  # Force all HTTP requests to redirect to HTTPS
